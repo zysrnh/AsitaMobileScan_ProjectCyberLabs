@@ -24,9 +24,9 @@ class MyApp extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (context) => AuthProvider()..checkAuthStatus(),
       child: MaterialApp(
-        title: 'Gaikindo 2025 Scanner',
+        title: 'Alco SBY Scanner',
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue.shade900),
+          colorScheme: ColorScheme.fromSeed(seedColor: Color(0xFF174492)),
           textTheme: GoogleFonts.interTextTheme(),
           elevatedButtonTheme: ElevatedButtonThemeData(
             style: ButtonStyle(

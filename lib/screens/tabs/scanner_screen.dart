@@ -26,13 +26,11 @@ class _ScannerScreenState extends State<ScannerScreen>
 
   final Map<String, String> _scannerModes = {
     'attendance': 'Konfirmasi Kehadiran',
-    'prize': 'Klaim Doorprize',
     'identity': 'Identitas',
   };
   final Map<String, String> _scannerEndpoint = {
-    'attendance': 'api/scan',
-    'prize': 'api/claim-prize',
-    'identity': 'api/second-scan',
+    'attendance': 'api/mark',
+    'identity': 'api/mark',
   };
 
   @override
@@ -74,6 +72,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                 SizedBox(height: 20),
                 Text(
                   message ?? 'QR Telah di scan sebelumnya',
+                  textAlign: TextAlign.center,
                   style: context.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -126,10 +125,16 @@ class _ScannerScreenState extends State<ScannerScreen>
 
     final endpoint = _scannerEndpoint[_currentScannerType]!;
     try {
-      final response = await NetworkService().post(endpoint, {
-        'qr_value': qrValue,
-      });
+      final response = await NetworkService().post(
+        endpoint,
+        {'qr_value': qrValue, 'unique_code': qrValue},
+        {'override': _currentScannerType == 'identity' ? 'true' : 'false'},
+      );
 
+      AppLogger.debug(
+        'Current Scan Type is Identity',
+        _currentScannerType == 'identity' ? 'true' : 'false',
+      );
       AppLogger.debug('RESPONSE STATUS CODE', response.statusCode);
 
       if (!mounted) return;
@@ -140,13 +145,12 @@ class _ScannerScreenState extends State<ScannerScreen>
           _isProcessing = false;
         });
 
-        if (response.statusCode == 403) {
+        if (response.statusCode == 403 ||
+            response.statusCode == 400 ||
+            response.statusCode == 409) {
           _showErrorDialog(context, message: response.error);
         }
 
-        if (response.statusCode == 400) {
-          _showErrorDialog(context, message: response.error);
-        }
         // You can add toast/snackbar here for other errors
         return;
       }

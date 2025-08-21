@@ -1,52 +1,52 @@
+import 'dart:convert';
+
+Registration registrationFromJson(String str) =>
+    Registration.fromJson(json.decode(str));
+
+String registrationToJson(Registration data) => json.encode(data.toJson());
+
 class Registration {
   int? id;
   String? name;
   String? email;
   String? phone;
-  String? office;
-  String? companyName;
-  String? companyPhone;
-  String? companyEmail;
-  String? companyAddress;
-  String? companyIndustry;
   String? uniqueCode;
-  // int? hasAttended;
+  bool? hasAttended;
+  bool? isApproved;
   DateTime? attendedAt;
-  DateTime? lastBlastedAt;
-  DateTime? lastSuccessfulSentAt;
+  DateTime? approvedAt;
+  dynamic lastBlastedAt;
+  dynamic lastSuccessfulSentAt;
   int? whatsappSendAttempts;
-  AdditionalInfo? additionalInfo;
-  DateTime? deletedAt;
+  Extras? extras;
+  int? eventId;
+  dynamic deletedAt;
   DateTime? createdAt;
   DateTime? updatedAt;
-  bool? willAttend;
-  String? prizeName;
-  String? prizeImage;
+  String? qrPath;
+  String? qrFullPath;
+  Seat? seat;
 
   Registration({
     this.id,
     this.name,
     this.email,
     this.phone,
-    this.office,
-    this.companyName,
-    this.companyPhone,
-    this.companyEmail,
-    this.companyAddress,
-    this.companyIndustry,
     this.uniqueCode,
-    // this.hasAttended,
+    this.hasAttended,
+    this.isApproved,
     this.attendedAt,
+    this.approvedAt,
     this.lastBlastedAt,
     this.lastSuccessfulSentAt,
     this.whatsappSendAttempts,
-    this.additionalInfo,
+    this.extras,
+    this.eventId,
     this.deletedAt,
     this.createdAt,
     this.updatedAt,
-    this.willAttend,
-    this.prizeName,
-    this.prizeImage,
+    this.qrPath,
+    this.qrFullPath,
   });
 
   factory Registration.fromJson(Map<String, dynamic> json) => Registration(
@@ -54,38 +54,29 @@ class Registration {
     name: json["name"],
     email: json["email"],
     phone: json["phone"],
-    office: json["office"],
-    companyName: json["company_name"],
-    companyPhone: json["company_phone"],
-    companyEmail: json["company_email"],
-    companyAddress: json["company_address"],
-    companyIndustry: json["company_industry"],
     uniqueCode: json["unique_code"],
-    // hasAttended: json["has_attended"] ,
+    hasAttended: json["has_attended"] == 1 ? true : false,
+    isApproved: json["is_approved"] == 1 ? true : false,
     attendedAt:
-        json["attended_at"] != null
-            ? DateTime.parse(json["attended_at"])
-            : null,
-    lastBlastedAt:
-        json["last_blasted_at"] != null
-            ? DateTime.parse(json["last_blasted_at"])
-            : null,
-    lastSuccessfulSentAt:
-        json["last_successful_sent_at"] != null
-            ? DateTime.parse(json["last_successful_sent_at"])
-            : null,
+        json["attended_at"] == null
+            ? null
+            : DateTime.parse(json["attended_at"]),
+    approvedAt:
+        json["approved_at"] == null
+            ? null
+            : DateTime.parse(json["approved_at"]),
+    lastBlastedAt: json["last_blasted_at"],
+    lastSuccessfulSentAt: json["last_successful_sent_at"],
     whatsappSendAttempts: json["whatsapp_send_attempts"],
-    additionalInfo: AdditionalInfo.fromJson(json["additional_info"]),
-    deletedAt:
-        json["deleted_at"] != null ? DateTime.parse(json["deleted_at"]) : null,
+    extras: json["extras"] == null ? null : Extras.fromJson(json["extras"]),
+    eventId: json["event_id"],
+    deletedAt: json["deleted_at"],
     createdAt:
-        json["created_at"] != null ? DateTime.parse(json["created_at"]) : null,
+        json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
     updatedAt:
-        json["updated_at"] != null ? DateTime.parse(json["updated_at"]) : null,
-    willAttend: json["will_attend"],
-    prizeName: json['winner'] != null ? json['winner']['reward']['name'] : null,
-    prizeImage:
-        json['winner'] != null ? json['winner']['reward']['image_path'] : null,
+        json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+    qrPath: json["qr_path"],
+    qrFullPath: json["qr_full_path"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -93,54 +84,109 @@ class Registration {
     "name": name,
     "email": email,
     "phone": phone,
-    "office": office,
-    "company_name": companyName,
-    "company_phone": companyPhone,
-    "company_email": companyEmail,
-    "company_address": companyAddress,
-    "company_industry": companyIndustry,
     "unique_code": uniqueCode,
-    // "has_attended": hasAttended,
+    "has_attended": hasAttended,
+    "is_approved": isApproved,
     "attended_at": attendedAt?.toIso8601String(),
-    "last_blasted_at": lastBlastedAt?.toIso8601String(),
-    "last_successful_sent_at": lastSuccessfulSentAt?.toIso8601String(),
+    "approved_at": approvedAt?.toIso8601String(),
+    "last_blasted_at": lastBlastedAt,
+    "last_successful_sent_at": lastSuccessfulSentAt,
     "whatsapp_send_attempts": whatsappSendAttempts,
-    "additional_info": additionalInfo?.toJson(),
-    "deleted_at": deletedAt?.toIso8601String(),
+    "extras": extras?.toJson(),
+    "event_id": eventId,
+    "deleted_at": deletedAt,
     "created_at": createdAt?.toIso8601String(),
     "updated_at": updatedAt?.toIso8601String(),
-    "will_attend": willAttend,
+    "qr_path": qrPath,
+    "qr_full_path": qrFullPath,
   };
 }
 
-class AdditionalInfo {
-  bool? willAttend;
-  String? areaCode;
-  String? customerNumber;
-  String? jkons;
-  String? cmName;
+class Extras {
+  String? type;
+  bool? isVip;
+  bool? isPers;
+  String? organization;
+  String? jobTitle;
 
-  AdditionalInfo({
-    this.willAttend,
-    this.areaCode,
-    this.customerNumber,
-    this.jkons,
-    this.cmName,
+  Extras({
+    this.type,
+    this.isVip,
+    this.isPers,
+    this.organization,
+    this.jobTitle,
   });
 
-  factory AdditionalInfo.fromJson(Map<String, dynamic> json) => AdditionalInfo(
-    willAttend: json["will_attend"],
-    areaCode: json["area_code"],
-    customerNumber: json["customer_number"],
-    jkons: json["jkons"],
-    cmName: json["cm_name"],
+  factory Extras.fromJson(Map<String, dynamic> json) => Extras(
+    type: json["type"],
+    isVip: json["is_vip"],
+    isPers: json["is_pers"],
+    organization: json["organization"],
+    jobTitle: json["job_title"],
   );
 
   Map<String, dynamic> toJson() => {
-    "will_attend": willAttend,
-    "area_code": areaCode,
-    "customer_number": customerNumber,
-    "jkons": jkons,
-    "cm_name": cmName,
+    "type": type,
+    "is_vip": isVip,
+    "is_pers": isPers,
+    "organization": organization,
+  };
+}
+
+class Seat {
+  int? id;
+  String? label;
+  String? type;
+  String? groupName;
+  dynamic row;
+  dynamic column;
+  int? registrationId;
+  dynamic eventId;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  bool? isAvailable;
+
+  Seat({
+    this.id,
+    this.label,
+    this.type,
+    this.groupName,
+    this.row,
+    this.column,
+    this.registrationId,
+    this.eventId,
+    this.createdAt,
+    this.updatedAt,
+    this.isAvailable,
+  });
+
+  factory Seat.fromJson(Map<String, dynamic> json) => Seat(
+    id: json["id"],
+    label: json["label"],
+    type: json["type"],
+    groupName: json["group_name"],
+    row: json["row"],
+    column: json["column"],
+    registrationId: json["registration_id"],
+    eventId: json["event_id"],
+    createdAt:
+        json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+    updatedAt:
+        json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+    isAvailable: json["is_available"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "label": label,
+    "type": type,
+    "group_name": groupName,
+    "row": row,
+    "column": column,
+    "registration_id": registrationId,
+    "event_id": eventId,
+    "created_at": createdAt?.toIso8601String(),
+    "updated_at": updatedAt?.toIso8601String(),
+    "is_available": isAvailable,
   };
 }

@@ -60,7 +60,7 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Container(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Colors.blue.shade800, Colors.blue.shade500],
+                  colors: [Colors.white, Colors.white],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                 ),
@@ -78,8 +78,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Image.asset(
-                        'assets/images/logo-colored.png',
-                        width: context.mediaQuery.width * 0.5,
+                        'assets/images/Logo-Alco.png',
+                        width: context.mediaQuery.width * 0.3,
                         fit: BoxFit.contain,
                       ),
                     ),

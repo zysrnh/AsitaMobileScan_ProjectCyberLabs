@@ -96,59 +96,69 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                                       ],
                                     ),
                                   ),
-                                  _isClaimingPrize
-                                      ? Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              Image.network(
-                                                "https://pgn.cyberlabs.co.id/storage/${registration.prizeImage}",
-                                                width:
-                                                    context.mediaQuery.width *
-                                                    .5,
-                                              ),
-                                            ],
-                                          ),
-                                          ResultInfoText(
-                                            label: "Nama Doorprize",
-                                            value:
-                                                registration.prizeName ?? '-',
-                                          ),
-                                        ],
-                                      )
-                                      : SizedBox.shrink(),
                                   Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
                                       ResultInfoText(
-                                        label: "Kode Unik",
+                                        label: "Kode Unik QR",
                                         value: registration.uniqueCode ?? '-',
                                       ),
                                       ResultInfoText(
-                                        label: "Perusahaan",
-                                        value: registration.companyName ?? '-',
-                                      ),
-                                      ResultInfoText(
-                                        label: "Nama Perwakilan",
-                                        value: registration.name ?? '-',
-                                      ),
-                                      ResultInfoText(
-                                        label: "Jabatan Perwakilan",
-                                        value: registration.office ?? '-',
-                                      ),
-                                      ResultInfoText(
-                                        label: "Nomor Pelanggan",
+                                        label: "Tipe",
                                         value:
-                                            registration
-                                                .additionalInfo
-                                                ?.customerNumber ??
+                                            registration.extras?.type
+                                                ?.toUpperCase() ??
                                             '-',
                                       ),
+                                      registration.seat?.label?.isNotEmpty ??
+                                              false
+                                          ? ResultInfoText(
+                                            label: "Kursi",
+                                            value:
+                                                registration.seat?.label ?? '-',
+                                          )
+                                          : SizedBox.shrink(),
+                                      ResultInfoText(
+                                        label: "Nama",
+                                        value: registration.name ?? '-',
+                                      ),
+                                      registration.phone?.isNotEmpty ?? false
+                                          ? ResultInfoText(
+                                            label: "Nomor HP",
+                                            value: registration.phone ?? '-',
+                                          )
+                                          : SizedBox.shrink(),
+                                      ResultInfoText(
+                                        label: "Email",
+                                        value: registration.email ?? '-',
+                                      ),
+                                      registration
+                                                  .extras
+                                                  ?.jobTitle
+                                                  ?.isNotEmpty ??
+                                              false
+                                          ? ResultInfoText(
+                                            label: "Pekerjaan",
+                                            value:
+                                                registration.extras?.jobTitle ??
+                                                '-',
+                                          )
+                                          : SizedBox.shrink(),
+                                      registration
+                                                  .extras
+                                                  ?.organization
+                                                  ?.isNotEmpty ??
+                                              false
+                                          ? ResultInfoText(
+                                            label: "Institusi",
+                                            value:
+                                                registration
+                                                    .extras
+                                                    ?.organization ??
+                                                '-',
+                                          )
+                                          : SizedBox.shrink(),
                                     ],
                                   ),
                                   Row(

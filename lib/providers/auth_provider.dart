@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cl_alco_ticketing_mobile/config/app_logger.dart';
 import 'package:cl_alco_ticketing_mobile/services/network_service.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -51,7 +52,9 @@ class AuthProvider extends ChangeNotifier {
     final response = await NetworkService().post('/api/login', {
       'email': email,
       'password': password,
-    });
+    }, {});
+
+    AppLogger.debug('Response', response);
 
     _isLoading = false;
     notifyListeners();

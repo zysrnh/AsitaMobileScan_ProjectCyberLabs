@@ -7,9 +7,9 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class NetworkService {
-  // static const BASE_URL = '192.168.43.138:8000';
+  // static const BASE_URL = '192.168.43.138';
   // static const BASE_URL = '192.168.1.26:8000';
-  static const BASE_URL = 'pgn.cyberlabs.co.id';
+  static const BASE_URL = 'alco.cyberlabs.co.id';
 
   Future<String?> _getAuthToken() async {
     // Option 1: Using SharedPreferences
@@ -37,9 +37,15 @@ class NetworkService {
   Future<ApiResponse<Map<String, dynamic>>> post(
     String endpoint,
     Map<String, dynamic> data,
+    Map<String, dynamic> query,
   ) async {
     try {
-      Uri url = Uri.https(BASE_URL, endpoint);
+      Uri url = Uri.https(
+        BASE_URL,
+        endpoint,
+        // '/cl-molecule_alco_event-website/public/$endpoint',
+        query,
+      );
 
       var response = await http.post(
         url,
@@ -70,7 +76,11 @@ class NetworkService {
 
   Future<ApiResponse<Map<String, dynamic>>> get(String endpoint) async {
     try {
-      Uri url = Uri.https(BASE_URL, endpoint);
+      Uri url = Uri.https(
+        BASE_URL,
+        endpoint,
+        // '/cl-molecule_alco_event-website/public/$endpoint',
+      );
 
       var response = await http.get(url);
       var body = jsonDecode(response.body);
