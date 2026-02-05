@@ -19,23 +19,32 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Warna tema Mitsubishi
+    const Color primaryRed = Color(0xFFCC0000);
+    const Color darkRed = Color(0xFF990000);
+    const Color white = Color(0xFFFFFFFF);
+
     return ChangeNotifierProvider(
       create: (context) => AuthProvider()..checkAuthStatus(),
       child: MaterialApp(
-        title: 'Alcomedia',
+        title: 'Mitsubishi Test Drive',
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF174492)),
-          textTheme: GoogleFonts.interTextTheme(),
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: primaryRed,
+            primary: primaryRed,
+            secondary: darkRed,
+          ),
+          textTheme: GoogleFonts.poppinsTextTheme(),
           elevatedButtonTheme: ElevatedButtonThemeData(
             style: ButtonStyle(
               backgroundColor: WidgetStateColor.resolveWith((states) {
                 if (states.contains(WidgetState.disabled)) {
                   return Colors.grey.shade400;
                 }
-                return Colors.red.shade700;
+                return primaryRed;
               }),
               foregroundColor: WidgetStateColor.resolveWith(
-                    (states) => Colors.white,
+                    (states) => white,
               ),
               shape: const WidgetStatePropertyAll(
                 RoundedRectangleBorder(
@@ -45,27 +54,38 @@ class MyApp extends StatelessWidget {
             ),
           ),
           appBarTheme: AppBarTheme(
-            backgroundColor: Colors.blue.shade900,
-            titleTextStyle: GoogleFonts.inter(
+            backgroundColor: primaryRed,
+            titleTextStyle: GoogleFonts.poppins(
               fontSize: 18,
               fontWeight: FontWeight.w500,
-              color: Colors.white,
+              color: white,
             ),
-            actionsIconTheme: const IconThemeData(color: Colors.white),
+            actionsIconTheme: const IconThemeData(color: white),
             centerTitle: true,
           ),
           navigationBarTheme: NavigationBarThemeData(
-            backgroundColor: Colors.blue.shade900,
-            indicatorColor: Colors.white,
+            backgroundColor: white,
+            indicatorColor: primaryRed.withOpacity(0.2),
             iconTheme: WidgetStateProperty.resolveWith((states) {
               if (states.contains(WidgetState.selected)) {
-                return const IconThemeData(color: Colors.black);
+                return const IconThemeData(color: primaryRed);
               }
-              return const IconThemeData(color: Colors.white);
+              return IconThemeData(color: Colors.grey.shade600);
             }),
-            labelTextStyle: const WidgetStatePropertyAll(
-              TextStyle(color: Colors.white),
-            ),
+            labelTextStyle: WidgetStateProperty.resolveWith((states) {
+              if (states.contains(WidgetState.selected)) {
+                return GoogleFonts.poppins(
+                  color: primaryRed,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                );
+              }
+              return GoogleFonts.poppins(
+                color: Colors.grey.shade600,
+                fontWeight: FontWeight.w500,
+                fontSize: 12,
+              );
+            }),
           ),
         ),
         home: Consumer<AuthProvider>(

@@ -31,14 +31,11 @@ class Registration {
   String? qrFullPath;
   String? messageStatus;
 
-  // Extras accessors (computed from extras map)
-  String? region;
-  String? organization;
-  String? position;
-  String? shirtNumber;
-  String? eventName;
-  String? type;
-  bool? hasSession;
+  // Mitsubishi-specific extras (dari backend extras field)
+  String? vehicle;           // Tipe kendaraan (Pajero, Xpander, dll)
+  String? dealerBranch;      // Cabang dealer
+  String? assistantSales;    // Nama sales
+  String? dealer;            // Nama dealer
 
   Registration({
     this.id,
@@ -61,13 +58,10 @@ class Registration {
     this.qrPath,
     this.qrFullPath,
     this.messageStatus,
-    this.region,
-    this.organization,
-    this.position,
-    this.shirtNumber,
-    this.eventName,
-    this.type,
-    this.hasSession,
+    this.vehicle,
+    this.dealerBranch,
+    this.assistantSales,
+    this.dealer,
   });
 
   factory Registration.fromJson(Map<String, dynamic> json) {
@@ -118,14 +112,11 @@ class Registration {
       qrPath: json["qr_path"],
       qrFullPath: json["qr_full_path"],
       messageStatus: json["message_status"],
-      // Parse extras accessors
-      region: json["region"] ?? extrasMap?["region"],
-      organization: json["organization"] ?? extrasMap?["organization"],
-      position: json["position"] ?? extrasMap?["position"],
-      shirtNumber: json["shirt_number"] ?? extrasMap?["shirt_number"],
-      eventName: json["event_name"] ?? extrasMap?["event_name"],
-      type: json["type"] ?? extrasMap?["type"],
-      hasSession: json["has_session"] ?? extrasMap?["has_session"] ?? false,
+      // Parse Mitsubishi-specific fields from extras or direct attributes
+      vehicle: json["vehicle"] ?? extrasMap?["vehicle"],
+      dealerBranch: json["dealer_branch"] ?? extrasMap?["dealer_branch"],
+      assistantSales: json["assistant_sales"] ?? extrasMap?["assistant_sales"],
+      dealer: json["dealer"] ?? extrasMap?["dealer"],
     );
   }
 
@@ -150,13 +141,10 @@ class Registration {
     "qr_path": qrPath,
     "qr_full_path": qrFullPath,
     "message_status": messageStatus,
-    "region": region,
-    "organization": organization,
-    "position": position,
-    "shirt_number": shirtNumber,
-    "event_name": eventName,
-    "type": type,
-    "has_session": hasSession,
+    "vehicle": vehicle,
+    "dealer_branch": dealerBranch,
+    "assistant_sales": assistantSales,
+    "dealer": dealer,
   };
 
   // Helper methods untuk extras
@@ -166,4 +154,10 @@ class Registration {
     extras ??= {};
     extras![key] = value;
   }
+
+  // Display helpers
+  String get displayVehicle => vehicle ?? '-';
+  String get displayDealer => dealer ?? '-';
+  String get displayDealerBranch => dealerBranch ?? '-';
+  String get displayAssistantSales => assistantSales ?? '-';
 }

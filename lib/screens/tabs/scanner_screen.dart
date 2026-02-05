@@ -1,6 +1,5 @@
 import 'package:cl_alco_ticketing_mobile/config/app_logger.dart';
 import 'package:cl_alco_ticketing_mobile/config/app_routes.dart';
-import 'package:cl_alco_ticketing_mobile/extensions/theme_extensions.dart';
 import 'package:cl_alco_ticketing_mobile/models/registration.dart';
 import 'package:cl_alco_ticketing_mobile/services/network_service.dart';
 import 'package:cl_alco_ticketing_mobile/widgets/qr_scan_frame.dart';
@@ -24,10 +23,10 @@ class _ScannerScreenState extends State<ScannerScreen>
 
   bool _isProcessing = false;
 
-  // Warna tema Alcomedia
-  static const Color primaryBlue = Color(0xFF28377a);
-  static const Color lightBlue = Color(0xFF3d4d9a);
-  static const Color accentBlue = Color(0xFF5068c7);
+  // Warna tema Mitsubishi
+  static const Color mitsubishiRed = Color(0xFFE60012);
+  static const Color darkGray = Color(0xFF2C2C2C);
+  static const Color lightGray = Color(0xFFF5F5F5);
   static const Color white = Color(0xFFFFFFFF);
 
   @override
@@ -40,6 +39,7 @@ class _ScannerScreenState extends State<ScannerScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
 
+    // Reset processing flag when app resumes
     if (state == AppLifecycleState.resumed && _isProcessing) {
       setState(() {
         _isProcessing = false;
@@ -51,18 +51,17 @@ class _ScannerScreenState extends State<ScannerScreen>
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (BuildContext context) {
+      builder: (BuildContext dialogContext) {
         return Dialog(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(20),
           ),
           child: Container(
-            padding: EdgeInsets.all(24),
+            padding: EdgeInsets.all(28),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
+                // Error Icon
                 Container(
                   width: 80,
                   height: 80,
@@ -73,50 +72,56 @@ class _ScannerScreenState extends State<ScannerScreen>
                   child: Icon(
                     Icons.error_outline,
                     color: Colors.red.shade700,
-                    size: 40,
+                    size: 44,
                   ),
                 ),
-                SizedBox(height: 20),
+                SizedBox(height: 24),
+
+                // Title
                 Text(
                   'Terjadi Kesalahan',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.poppins().copyWith(
-                    fontSize: 22,
+                  style: GoogleFonts.poppins(
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: primaryBlue,
+                    color: darkGray,
                   ),
                 ),
                 SizedBox(height: 12),
+
+                // Message
                 Text(
-                  message ?? 'Terjadi kesalahan',
+                  message ?? 'Terjadi kesalahan saat memproses QR Code',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.poppins().copyWith(
+                  style: GoogleFonts.poppins(
                     fontSize: 14,
                     color: Colors.grey.shade700,
                   ),
                 ),
-                SizedBox(height: 24),
+                SizedBox(height: 28),
+
+                // Close Button
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.of(context).pop();
+                      Navigator.of(dialogContext).pop();
                       setState(() {
                         _isProcessing = false;
                       });
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: primaryBlue,
+                      backgroundColor: mitsubishiRed,
                       foregroundColor: white,
                       padding: EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      elevation: 4,
+                      elevation: 2,
                     ),
                     child: Text(
                       'Tutup',
-                      style: GoogleFonts.poppins().copyWith(
+                      style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
                         fontSize: 16,
                       ),
@@ -132,6 +137,7 @@ class _ScannerScreenState extends State<ScannerScreen>
   }
 
   void _handleDetectedQR(BarcodeCapture barcodes) async {
+    // Prevent multiple simultaneous scans
     if (barcodes.barcodes.isEmpty || _isProcessing) {
       return;
     }
@@ -152,10 +158,11 @@ class _ScannerScreenState extends State<ScannerScreen>
         {},
       );
 
-      AppLogger.debug('RESPONSE STATUS CODE', response.statusCode);
+      AppLogger.debug('Response Status', response.statusCode);
 
       if (!mounted) return;
 
+      // Handle error response
       if (!response.success) {
         setState(() {
           _isProcessing = false;
@@ -165,8 +172,11 @@ class _ScannerScreenState extends State<ScannerScreen>
         return;
       }
 
+      // Handle success response
       if (response.success) {
         var registration = Registration.fromJson(response.data!['data']);
+
+        // Navigate to result screen
         await Navigator.pushNamed(
           context,
           AppRoutes.scanResult,
@@ -175,19 +185,24 @@ class _ScannerScreenState extends State<ScannerScreen>
           },
         );
 
+        // Reset processing flag after returning
         if (mounted) {
           setState(() {
             _isProcessing = false;
           });
         }
       }
-    } catch (e) {
-      AppLogger.debug('Network Error', e.toString());
+    } catch (e, stacktrace) {
+      AppLogger.error('Network Error', e, stacktrace);
+
       if (mounted) {
         setState(() {
           _isProcessing = false;
         });
-        _showErrorDialog(context, message: 'Gagal terhubung ke server');
+        _showErrorDialog(
+          context,
+          message: 'Gagal terhubung ke server. Periksa koneksi internet Anda.',
+        );
       }
     }
   }
@@ -197,51 +212,54 @@ class _ScannerScreenState extends State<ScannerScreen>
       color: Colors.black.withOpacity(0.75),
       child: Center(
         child: Container(
-          padding: EdgeInsets.all(28),
+          padding: EdgeInsets.all(32),
           decoration: BoxDecoration(
             color: white,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(20),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.2),
-                blurRadius: 20,
-                offset: Offset(0, 10),
+                blurRadius: 24,
+                offset: Offset(0, 12),
               ),
             ],
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              // Loading Indicator
               Container(
-                width: 60,
-                height: 60,
+                width: 64,
+                height: 64,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: accentBlue,
+                    color: mitsubishiRed.withOpacity(0.2),
                     width: 3,
                   ),
                 ),
                 child: Center(
                   child: CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(primaryBlue),
+                    valueColor: AlwaysStoppedAnimation<Color>(mitsubishiRed),
                     strokeWidth: 3,
                   ),
                 ),
               ),
               SizedBox(height: 24),
+
+              // Loading Text
               Text(
                 'Memproses QR Code...',
-                style: GoogleFonts.poppins().copyWith(
+                style: GoogleFonts.poppins(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
-                  color: primaryBlue,
+                  color: darkGray,
                 ),
               ),
               SizedBox(height: 8),
               Text(
-                'Jangan tutup aplikasi',
-                style: GoogleFonts.poppins().copyWith(
+                'Mohon tunggu sebentar',
+                style: GoogleFonts.poppins(
                   fontSize: 13,
                   color: Colors.grey.shade600,
                 ),
@@ -267,45 +285,48 @@ class _ScannerScreenState extends State<ScannerScreen>
             ),
             SizedBox(width: 10),
             Text(
-              "Scan Kehadiran",
-              style: GoogleFonts.poppins().copyWith(
+              "Scan QR Code",
+              style: GoogleFonts.poppins(
                 fontWeight: FontWeight.w600,
                 fontSize: 18,
               ),
             ),
           ],
         ),
-        backgroundColor: primaryBlue,
+        backgroundColor: mitsubishiRed,
         foregroundColor: white,
-        elevation: 2,
+        elevation: 0,
         centerTitle: true,
       ),
       body: Stack(
         children: [
+          // QR Scanner
           MobileScanner(
             controller: controller,
             onDetect: _handleDetectedQR,
           ),
 
+          // Scan Frame
           Center(child: QrScanFrame()),
 
+          // Instruction Text
           if (!_isProcessing)
             Positioned(
-              bottom: 40,
+              bottom: 60,
               left: 0,
               right: 0,
               child: Center(
                 child: Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 12,
+                    horizontal: 28,
+                    vertical: 14,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.7),
+                    color: Colors.black.withOpacity(0.75),
                     borderRadius: BorderRadius.circular(30),
                     border: Border.all(
-                      color: accentBlue.withOpacity(0.5),
-                      width: 1.5,
+                      color: mitsubishiRed.withOpacity(0.5),
+                      width: 2,
                     ),
                   ),
                   child: Row(
@@ -314,14 +335,14 @@ class _ScannerScreenState extends State<ScannerScreen>
                       Icon(
                         Icons.center_focus_strong,
                         color: white,
-                        size: 20,
+                        size: 22,
                       ),
-                      SizedBox(width: 10),
+                      SizedBox(width: 12),
                       Text(
                         'Arahkan kamera ke QR Code',
-                        style: GoogleFonts.poppins().copyWith(
+                        style: GoogleFonts.poppins(
                           color: white,
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -331,6 +352,7 @@ class _ScannerScreenState extends State<ScannerScreen>
               ),
             ),
 
+          // Processing Overlay
           if (_isProcessing) _buildProcessingOverlay(),
         ],
       ),

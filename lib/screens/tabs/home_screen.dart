@@ -19,10 +19,10 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   String name = 'Guest';
 
-  // Warna tema Alcomedia
-  static const Color primaryBlue = Color(0xFF28377a);
-  static const Color lightBlue = Color(0xFF3d4d9a);
-  static const Color accentBlue = Color(0xFF5068c7);
+  // Warna tema Mitsubishi
+  static const Color primaryRed = Color(0xFFCC0000);
+  static const Color darkRed = Color(0xFF990000);
+  static const Color lightRed = Color(0xFFE60000);
   static const Color white = Color(0xFFFFFFFF);
 
   @override
@@ -32,7 +32,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final userJson = context.read<AuthProvider>().userData;
     final user = userJson != null ? jsonDecode(userJson) : null;
     AppLogger.debug('user', user);
-    // TODO This doesnt initialized during first login
     name = user?['name'] ?? 'Guest';
   }
 
@@ -48,13 +47,13 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Row(
           children: [
             Icon(
-              Icons.confirmation_number,
+              Icons.qr_code_scanner,
               color: white,
               size: 20,
             ),
             SizedBox(width: 8),
             Text(
-              "ALCOMEDIA",
+              "MITSUBISHI",
               style: GoogleFonts.poppins().copyWith(
                 color: white,
                 fontWeight: FontWeight.bold,
@@ -64,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             SizedBox(width: 6),
             Text(
-              "TICKETING",
+              "TEST DRIVE",
               style: GoogleFonts.poppins().copyWith(
                 color: white.withOpacity(0.9),
                 fontWeight: FontWeight.w600,
@@ -74,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-        backgroundColor: primaryBlue,
+        backgroundColor: primaryRed,
         foregroundColor: white,
         elevation: 2,
       ),
@@ -84,8 +83,8 @@ class _HomeScreenState extends State<HomeScreen> {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              primaryBlue.withOpacity(0.05),
-              lightBlue.withOpacity(0.05),
+              primaryRed.withOpacity(0.05),
+              lightRed.withOpacity(0.05),
             ],
           ),
         ),
@@ -106,17 +105,17 @@ class _HomeScreenState extends State<HomeScreen> {
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
-                          primaryBlue.withOpacity(0.15),
-                          lightBlue.withOpacity(0.1),
+                          primaryRed.withOpacity(0.15),
+                          lightRed.withOpacity(0.1),
                         ],
                       ),
                       border: Border.all(
-                        color: primaryBlue,
+                        color: primaryRed,
                         width: 3,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: primaryBlue.withOpacity(0.2),
+                          color: primaryRed.withOpacity(0.2),
                           blurRadius: 15,
                           offset: Offset(0, 5),
                         ),
@@ -125,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Icon(
                       Icons.person,
                       size: 45,
-                      color: primaryBlue,
+                      color: primaryRed,
                     ),
                   ),
                   SizedBox(height: context.mediaQuery.height * .04),
@@ -136,14 +135,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Icon(
                         Icons.waving_hand,
-                        color: accentBlue,
+                        color: lightRed,
                         size: 18,
                       ),
                       SizedBox(width: 8),
                       Text(
                         'Selamat Datang',
                         style: GoogleFonts.poppins().copyWith(
-                          color: primaryBlue,
+                          color: primaryRed,
                           fontSize: 18,
                           fontWeight: FontWeight.w500,
                         ),
@@ -155,7 +154,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Text(
                     name,
                     style: GoogleFonts.poppins().copyWith(
-                      color: primaryBlue,
+                      color: primaryRed,
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1,
@@ -171,17 +170,17 @@ class _HomeScreenState extends State<HomeScreen> {
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: lightBlue.withOpacity(0.2),
+                      color: lightRed.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: lightBlue.withOpacity(0.5),
+                        color: lightRed.withOpacity(0.5),
                         width: 1,
                       ),
                     ),
                     child: Text(
-                      'Alcomedia Admin',
+                      'Admin Test Drive',
                       style: GoogleFonts.poppins().copyWith(
-                        color: primaryBlue,
+                        color: primaryRed,
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
                       ),
@@ -200,7 +199,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           gradient: LinearGradient(
                             colors: [
                               Colors.transparent,
-                              primaryBlue,
+                              primaryRed,
                             ],
                           ),
                           borderRadius: BorderRadius.circular(2),
@@ -210,7 +209,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Icon(
                         Icons.circle,
                         size: 10,
-                        color: primaryBlue,
+                        color: primaryRed,
                       ),
                       SizedBox(width: 10),
                       Container(
@@ -219,7 +218,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             colors: [
-                              primaryBlue,
+                              primaryRed,
                               Colors.transparent,
                             ],
                           ),
@@ -238,12 +237,12 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: white,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: lightBlue.withOpacity(0.5),
+                        color: lightRed.withOpacity(0.5),
                         width: 1.5,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: primaryBlue.withOpacity(0.1),
+                          color: primaryRed.withOpacity(0.1),
                           blurRadius: 15,
                           offset: Offset(0, 5),
                         ),
@@ -253,7 +252,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         Icon(
                           Icons.qr_code_scanner,
-                          color: primaryBlue,
+                          color: primaryRed,
                           size: 40,
                         ),
                         SizedBox(height: 12),
@@ -262,12 +261,12 @@ class _HomeScreenState extends State<HomeScreen> {
                           style: GoogleFonts.poppins().copyWith(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
-                            color: primaryBlue,
+                            color: primaryRed,
                           ),
                         ),
                         SizedBox(height: 6),
                         Text(
-                          'untuk memindai tiket peserta',
+                          'untuk memindai QR Code peserta',
                           style: GoogleFonts.poppins().copyWith(
                             fontSize: 13,
                             color: Colors.grey.shade600,
@@ -283,7 +282,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ElevatedButton(
                     onPressed: () => context.read<AuthProvider>().logout(),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: primaryBlue,
+                      backgroundColor: primaryRed,
                       foregroundColor: white,
                       padding: EdgeInsets.symmetric(
                         horizontal: 40,

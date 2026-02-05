@@ -13,12 +13,12 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   bool _visible = false;
 
-  // Warna tema Alcomedia
-  static const Color primaryBlue = Color(0xFF28377a);
-  static const Color lightBlue = Color(0xFF3d4d9a);
-  static const Color accentBlue = Color(0xFF5068c7);
+  // Warna tema Mitsubishi
+  static const Color primaryRed = Color(0xFFCC0000);
+  static const Color darkRed = Color(0xFF990000);
+  static const Color lightRed = Color(0xFFE60000);
   static const Color white = Color(0xFFFFFFFF);
-  static const Color darkBlue = Color(0xFF1a2550);
+  static const Color darkGrey = Color(0xFF2C2C2C);
 
   @override
   void initState() {
@@ -44,9 +44,9 @@ class _SplashScreenState extends State<SplashScreen> {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              darkBlue,
-              primaryBlue,
-              primaryBlue.withOpacity(0.9),
+              darkRed,
+              primaryRed,
+              primaryRed.withOpacity(0.9),
             ],
           ),
         ),
@@ -82,8 +82,8 @@ class _SplashScreenState extends State<SplashScreen> {
                             ],
                           ),
                           child: Image.asset(
-                            'assets/images/Logo-Alco.png',
-                            width: screenWidth * 0.4,
+                            'assets/images/mitsubishi-logo.png',
+                            width: screenWidth * 0.5,
                             fit: BoxFit.contain,
                           ),
                         ),
@@ -101,13 +101,13 @@ class _SplashScreenState extends State<SplashScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Icon(
-                                  Icons.confirmation_number,
+                                  Icons.qr_code_scanner,
                                   color: white,
                                   size: 28,
                                 ),
                                 SizedBox(width: 12),
                                 Text(
-                                  "ALCOMEDIA",
+                                  "MITSUBISHI",
                                   style: GoogleFonts.poppins().copyWith(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 46,
@@ -125,7 +125,7 @@ class _SplashScreenState extends State<SplashScreen> {
                                 ),
                                 SizedBox(width: 12),
                                 Icon(
-                                  Icons.confirmation_number,
+                                  Icons.qr_code_scanner,
                                   color: white,
                                   size: 28,
                                 ),
@@ -135,7 +135,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
                             // Subtitle Text
                             Text(
-                              "TICKETING",
+                              "TEST DRIVE",
                               style: GoogleFonts.poppins().copyWith(
                                 color: white.withOpacity(0.85),
                                 fontSize: 32,
@@ -186,7 +186,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
                             // System Title
                             Text(
-                              "Event Management System",
+                              "Attendance System",
                               style: GoogleFonts.poppins().copyWith(
                                 color: white,
                                 fontSize: 20,
@@ -211,7 +211,7 @@ class _SplashScreenState extends State<SplashScreen> {
                                 ),
                               ),
                               child: Text(
-                                "Powered by Alcomedia",
+                                "Drive Your Ambition",
                                 style: GoogleFonts.poppins().copyWith(
                                   fontSize: 13,
                                   color: white.withOpacity(0.9),
@@ -254,7 +254,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
                     // Copyright
                     Text(
-                      "Copyright © 2025 Alcomedia",
+                      "Copyright © 2026 Mitsubishi Motors",
                       style: GoogleFonts.poppins().copyWith(
                         fontSize: 11,
                         color: white.withOpacity(0.7),
@@ -265,7 +265,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     SizedBox(height: 4),
 
                     Text(
-                      "Professional Ticketing System",
+                      "Indonesia International Motor Show",
                       style: GoogleFonts.poppins().copyWith(
                         fontSize: 10,
                         color: white.withOpacity(0.6),
