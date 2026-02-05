@@ -33,7 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
           Expanded(
             child: Container(
               decoration: BoxDecoration(
-                color: Color(0xFF174492),
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Column(
@@ -57,30 +57,30 @@ class _SplashScreenState extends State<SplashScreen> {
                             ),
                             child: Image.asset(
                               'assets/images/Logo-Alco.png',
-                              width: screenWidth * 0.4, // 80% of screen width
+                              width: screenWidth * 0.4, // 40% of screen width
                               fit: BoxFit.contain,
                             ),
                           ),
                           Text(
-                            "Ticketing",
+                            "Absent",
                             style: GoogleFonts.cinzel().copyWith(
                               fontWeight: FontWeight.bold,
                               fontSize: 40,
-                              color: Colors.white,
+                              color: Colors.black87,
                             ),
                             textAlign: TextAlign.center,
                           ),
                           Text(
                             "System",
                             style: GoogleFonts.cinzel().copyWith(
-                              color: Colors.white,
+                              color: Colors.black87,
                               fontSize: 36,
                             ),
                           ),
                           // Container(
                           //   padding: EdgeInsets.only(top: 10),
                           //   child: CircularProgressIndicator(
-                          //     color: Colors.white,
+                          //     color: Colors.black87,
                           //   ),
                           // ),
                         ],
@@ -93,7 +93,7 @@ class _SplashScreenState extends State<SplashScreen> {
                       "Copyright © 2025 alcomedia.id | Alcomedia",
                       style: GoogleFonts.poppins().copyWith(
                         fontSize: 10,
-                        color: Colors.white,
+                        color: Colors.black54,
                       ),
                       textAlign: TextAlign.center,
                     ),

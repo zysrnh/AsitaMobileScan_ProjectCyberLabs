@@ -17,21 +17,11 @@ class ScannerScreen extends StatefulWidget {
 class _ScannerScreenState extends State<ScannerScreen>
     with WidgetsBindingObserver {
   final MobileScannerController controller = MobileScannerController(
-    autoStart: false,
-    autoZoom: true,
+    detectionSpeed: DetectionSpeed.normal,
+    facing: CameraFacing.back,
   );
 
   bool _isProcessing = false;
-  String _currentScannerType = 'attendance';
-
-  final Map<String, String> _scannerModes = {
-    'attendance': 'Konfirmasi Kehadiran',
-    'identity': 'Identitas',
-  };
-  final Map<String, String> _scannerEndpoint = {
-    'attendance': 'api/mark',
-    'identity': 'api/mark',
-  };
 
   @override
   void initState() {
@@ -44,7 +34,6 @@ class _ScannerScreenState extends State<ScannerScreen>
     super.didChangeAppLifecycleState(state);
 
     // Reset processing state when app becomes active again
-    // This handles cases where user might return from background
     if (state == AppLifecycleState.resumed && _isProcessing) {
       setState(() {
         _isProcessing = false;
@@ -71,7 +60,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                 Icon(Icons.error, color: Colors.red, size: 80),
                 SizedBox(height: 20),
                 Text(
-                  message ?? 'QR Telah di scan sebelumnya',
+                  message ?? 'Terjadi kesalahan',
                   textAlign: TextAlign.center,
                   style: context.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
@@ -89,7 +78,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                       });
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue.shade800,
+                      backgroundColor: Colors.red.shade700,
                       foregroundColor: Colors.white,
                       padding: EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
@@ -123,35 +112,24 @@ class _ScannerScreenState extends State<ScannerScreen>
 
     AppLogger.debug('QR Detected', qrValue);
 
-    final endpoint = _scannerEndpoint[_currentScannerType]!;
     try {
       final response = await NetworkService().post(
-        endpoint,
-        {'qr_value': qrValue, 'unique_code': qrValue},
-        {'override': _currentScannerType == 'identity' ? 'true' : 'false'},
+        'api/mark',
+        {'unique_code': qrValue},
+        {},
       );
 
-      AppLogger.debug(
-        'Current Scan Type is Identity',
-        _currentScannerType == 'identity' ? 'true' : 'false',
-      );
       AppLogger.debug('RESPONSE STATUS CODE', response.statusCode);
 
       if (!mounted) return;
 
       if (!response.success) {
-        // Show error toast and reset processing state
+        // Show error dialog and reset processing state
         setState(() {
           _isProcessing = false;
         });
 
-        if (response.statusCode == 403 ||
-            response.statusCode == 400 ||
-            response.statusCode == 409) {
-          _showErrorDialog(context, message: response.error);
-        }
-
-        // You can add toast/snackbar here for other errors
+        _showErrorDialog(context, message: response.error);
         return;
       }
 
@@ -162,7 +140,7 @@ class _ScannerScreenState extends State<ScannerScreen>
           AppRoutes.scanResult,
           arguments: {
             'registration': registration,
-            'is_claiming_prize': _currentScannerType == 'prize',
+            'is_claiming_prize': false,
           },
         );
 
@@ -179,7 +157,7 @@ class _ScannerScreenState extends State<ScannerScreen>
         setState(() {
           _isProcessing = false;
         });
-        // You can show error toast/snackbar here
+        _showErrorDialog(context, message: 'Gagal terhubung ke server');
       }
     }
   }
@@ -198,7 +176,7 @@ class _ScannerScreenState extends State<ScannerScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Colors.blue.shade800),
+                valueColor: AlwaysStoppedAnimation<Color>(Colors.red.shade700),
               ),
               SizedBox(height: 16),
               Text(
@@ -214,64 +192,20 @@ class _ScannerScreenState extends State<ScannerScreen>
     );
   }
 
-  void _showScannerModeSelector() {
-    showModalBottomSheet(
-      context: context,
-      builder:
-          (context) => Container(
-            padding: EdgeInsets.all(16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Pilih Mode Scanner',
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
-                SizedBox(height: 16),
-                ..._scannerModes.entries.map(
-                  (entry) => ListTile(
-                    title: Text(entry.value),
-                    leading: Radio<String>(
-                      value: entry.key,
-                      groupValue: _currentScannerType,
-                      onChanged: (value) {
-                        setState(() {
-                          _currentScannerType = value!;
-                        });
-                        Navigator.pop(context);
-                      },
-                    ),
-                    onTap: () {
-                      setState(() {
-                        _currentScannerType = entry.key;
-                      });
-                      Navigator.pop(context);
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Scan ${_scannerModes[_currentScannerType]}"),
-        actions: [
-          IconButton(
-            icon: Icon(Icons.tune),
-            onPressed: _showScannerModeSelector,
-            tooltip: 'Ganti Mode Scanner',
-          ),
-        ],
+        title: Text("Scan Kehadiran"),
+        backgroundColor: Colors.red.shade700,
+        foregroundColor: Colors.white,
       ),
       body: Stack(
         children: [
-          MobileScanner(onDetect: _handleDetectedQR),
+          MobileScanner(
+            controller: controller,
+            onDetect: _handleDetectedQR,
+          ),
           Center(child: QrScanFrame()),
           // Show processing overlay when processing
           if (_isProcessing) _buildProcessingOverlay(),

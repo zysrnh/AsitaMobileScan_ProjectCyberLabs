@@ -36,7 +36,11 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Beranda")),
+      appBar: AppBar(
+        title: Text("Beranda"),
+        backgroundColor: Colors.red.shade700,
+        foregroundColor: Colors.white,
+      ),
       body: Row(
         children: [
           Expanded(
@@ -50,6 +54,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 SizedBox(height: context.mediaQuery.height * .02),
                 ElevatedButton(
                   onPressed: () => context.read<AuthProvider>().logout(),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red.shade700,
+                    foregroundColor: Colors.white,
+                  ),
                   child: Text('Logout'),
                 ),
               ],

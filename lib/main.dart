@@ -24,7 +24,7 @@ class MyApp extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (context) => AuthProvider()..checkAuthStatus(),
       child: MaterialApp(
-        title: 'Alco SBY Scanner',
+        title: 'BNI UNITY EVENT',
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Color(0xFF174492)),
           textTheme: GoogleFonts.interTextTheme(),
@@ -35,10 +35,10 @@ class MyApp extends StatelessWidget {
                   return Colors.grey.shade400;
                 }
 
-                return Colors.blue.shade800;
+                return Colors.red.shade700; // TAMBAHKAN SEMICOLON DI SINI
               }),
               foregroundColor: WidgetStateColor.resolveWith(
-                (states) => Colors.white,
+                    (states) => Colors.white,
               ),
               shape: WidgetStatePropertyAll(
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -47,7 +47,9 @@ class MyApp extends StatelessWidget {
           ),
           appBarTheme: AppBarTheme(
             backgroundColor: Colors.blue.shade900,
-            titleTextStyle: context.textTheme.titleMedium?.copyWith(
+            titleTextStyle: GoogleFonts.inter( // GANTI context.textTheme
+              fontSize: 18,
+              fontWeight: FontWeight.w500,
               color: Colors.white,
             ),
             actionsIconTheme: IconThemeData(color: Colors.white),

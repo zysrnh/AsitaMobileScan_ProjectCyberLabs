@@ -25,7 +25,6 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
         index: _selectedIndex,
         children: [HomeScreen(), ScannerScreen()],
       ),
-
       bottomNavigationBar: NavigationBar(
         onDestinationSelected: (int index) {
           setState(() {
@@ -33,13 +32,19 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
           });
         },
         selectedIndex: _selectedIndex,
+        indicatorColor: Colors.red.shade700,
+        backgroundColor: Colors.red.shade700,
         destinations: const <Widget>[
           NavigationDestination(
-            selectedIcon: Icon(Icons.home),
-            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home, color: Colors.white),
+            icon: Icon(Icons.home_outlined, color: Colors.white),
             label: 'Home',
           ),
-          NavigationDestination(icon: Icon(Icons.qr_code), label: 'Scan QR'),
+          NavigationDestination(
+            selectedIcon: Icon(Icons.qr_code, color: Colors.white),
+            icon: Icon(Icons.qr_code, color: Colors.white),
+            label: 'Scan QR',
+          ),
         ],
       ),
     );

@@ -21,7 +21,7 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
     super.didChangeDependencies();
 
     final args =
-        ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
+    ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
     registration = args['registration'];
     _isClaimingPrize = args['is_claiming_prize'];
   }
@@ -54,8 +54,8 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                                     decoration: BoxDecoration(
                                       gradient: LinearGradient(
                                         colors: [
-                                          Colors.blue.shade800,
-                                          Colors.blue.shade400,
+                                          Colors.red.shade700,
+                                          Colors.red.shade700,
                                         ],
                                         begin: Alignment.topCenter,
                                       ),
@@ -67,7 +67,7 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                                     ),
                                     child: Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.center,
+                                      MainAxisAlignment.center,
                                       children: [
                                         Column(
                                           children: [
@@ -77,8 +77,8 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                                                   .textTheme
                                                   .headlineSmall
                                                   ?.copyWith(
-                                                    color: Colors.white,
-                                                  ),
+                                                color: Colors.white,
+                                              ),
                                             ),
                                             Text(
                                               _isClaimingPrize
@@ -88,78 +88,68 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                                                   .textTheme
                                                   .titleMedium
                                                   ?.copyWith(
-                                                    color: Colors.white,
-                                                  ),
+                                                color: Colors.white,
+                                              ),
                                             ),
                                           ],
                                         ),
                                       ],
                                     ),
                                   ),
-                                  Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      ResultInfoText(
-                                        label: "Kode Unik QR",
-                                        value: registration.uniqueCode ?? '-',
-                                      ),
-                                      ResultInfoText(
-                                        label: "Tipe",
-                                        value:
-                                            registration.extras?.type
-                                                ?.toUpperCase() ??
-                                            '-',
-                                      ),
-                                      registration.seat?.label?.isNotEmpty ??
-                                              false
-                                          ? ResultInfoText(
-                                            label: "Kursi",
-                                            value:
-                                                registration.seat?.label ?? '-',
-                                          )
-                                          : SizedBox.shrink(),
-                                      ResultInfoText(
-                                        label: "Nama",
-                                        value: registration.name ?? '-',
-                                      ),
-                                      registration.phone?.isNotEmpty ?? false
-                                          ? ResultInfoText(
+                                  Padding(
+                                    padding: const EdgeInsets.all(16.0),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                      children: [
+                                        ResultInfoText(
+                                          label: "Kode Unik",
+                                          value: registration.uniqueCode ?? '-',
+                                        ),
+                                        SizedBox(height: 8),
+                                        ResultInfoText(
+                                          label: "Nama",
+                                          value: registration.name ?? '-',
+                                        ),
+                                        if (registration.phone?.isNotEmpty ?? false) ...[
+                                          SizedBox(height: 8),
+                                          ResultInfoText(
                                             label: "Nomor HP",
                                             value: registration.phone ?? '-',
-                                          )
-                                          : SizedBox.shrink(),
-                                      ResultInfoText(
-                                        label: "Email",
-                                        value: registration.email ?? '-',
-                                      ),
-                                      registration
-                                                  .extras
-                                                  ?.jobTitle
-                                                  ?.isNotEmpty ??
-                                              false
-                                          ? ResultInfoText(
-                                            label: "Pekerjaan",
-                                            value:
-                                                registration.extras?.jobTitle ??
-                                                '-',
-                                          )
-                                          : SizedBox.shrink(),
-                                      registration
-                                                  .extras
-                                                  ?.organization
-                                                  ?.isNotEmpty ??
-                                              false
-                                          ? ResultInfoText(
-                                            label: "Institusi",
-                                            value:
-                                                registration
-                                                    .extras
-                                                    ?.organization ??
-                                                '-',
-                                          )
-                                          : SizedBox.shrink(),
-                                    ],
+                                          ),
+                                        ],
+                                        if (registration.companyName?.isNotEmpty ?? false) ...[
+                                          SizedBox(height: 8),
+                                          ResultInfoText(
+                                            label: "Nama Perusahaan",
+                                            value: registration.companyName ?? '-',
+                                          ),
+                                        ],
+                                        if (registration.businessClassification?.isNotEmpty ?? false) ...[
+                                          SizedBox(height: 8),
+                                          ResultInfoText(
+                                            label: "Klasifikasi Usaha",
+                                            value: registration.businessClassificationLabel ??
+                                                registration.businessClassification ?? '-',
+                                          ),
+                                        ],
+                                        if (registration.businessType?.isNotEmpty ?? false) ...[
+                                          SizedBox(height: 8),
+                                          ResultInfoText(
+                                            label: "Jenis Usaha",
+                                            value: registration.businessTypeLabel ??
+                                                registration.businessType ?? '-',
+                                          ),
+                                        ],
+                                        if (registration.sponsorName?.isNotEmpty ?? false) ...[
+                                          SizedBox(height: 8),
+                                          ResultInfoText(
+                                            label: "Diundang Oleh",
+                                            value: registration.sponsorName ?? '-',
+                                          ),
+                                        ],
+                                      ],
+                                    ),
                                   ),
                                   Row(
                                     children: [
@@ -172,9 +162,9 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                                             'Kembali',
                                             style: context.textTheme.labelLarge
                                                 ?.copyWith(
-                                                  fontWeight: FontWeight.bold,
-                                                  color: Colors.white,
-                                                ),
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.white,
+                                            ),
                                           ),
                                         ),
                                       ),

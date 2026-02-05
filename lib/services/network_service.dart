@@ -9,7 +9,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 class NetworkService {
   // static const BASE_URL = '192.168.43.138';
   // static const BASE_URL = '192.168.1.26:8000';
-  static const BASE_URL = 'alco.cyberlabs.co.id';
+  // static const BASE_URL = 'alco.cyberlabs.co.id'; // OLD
+  static const BASE_URL = 'bniunity.cyberlabs.co.id'; // NEW
 
   Future<String?> _getAuthToken() async {
     // Option 1: Using SharedPreferences
@@ -35,15 +36,14 @@ class NetworkService {
   }
 
   Future<ApiResponse<Map<String, dynamic>>> post(
-    String endpoint,
-    Map<String, dynamic> data,
-    Map<String, dynamic> query,
-  ) async {
+      String endpoint,
+      Map<String, dynamic> data,
+      Map<String, dynamic> query,
+      ) async {
     try {
       Uri url = Uri.https(
         BASE_URL,
         endpoint,
-        // '/cl-molecule_alco_event-website/public/$endpoint',
         query,
       );
 
@@ -79,20 +79,25 @@ class NetworkService {
       Uri url = Uri.https(
         BASE_URL,
         endpoint,
-        // '/cl-molecule_alco_event-website/public/$endpoint',
       );
 
-      var response = await http.get(url);
+      var response = await http.get(
+        url,
+        headers: await _buildHeaders(),
+      );
       var body = jsonDecode(response.body);
 
       if (response.statusCode == 200) {
-        return ApiResponse.success(body);
+        return ApiResponse.success(body, statusCode: response.statusCode);
       } else {
         AppLogger.error(body['message'] ?? 'Unknown Error', {
           'url': url,
           'response.body': body,
         });
-        return ApiResponse.error(body['message'] ?? 'Unknown Error');
+        return ApiResponse.error(
+          body['message'] ?? 'Unknown Error',
+          statusCode: response.statusCode,
+        );
       }
     } catch (e, stacktrace) {
       AppLogger.error('Get request failed', e, stacktrace);

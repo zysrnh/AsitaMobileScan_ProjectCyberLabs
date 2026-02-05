@@ -10,13 +10,18 @@ class Registration {
   String? name;
   String? email;
   String? phone;
+  String? companyName;
+  String? businessClassification;
+  String? businessType;
+  String? sponsorName;
+  String? paymentProof;
   String? uniqueCode;
   bool? hasAttended;
   bool? isApproved;
   DateTime? attendedAt;
   DateTime? approvedAt;
-  dynamic lastBlastedAt;
-  dynamic lastSuccessfulSentAt;
+  DateTime? lastBlastedAt;
+  DateTime? lastSuccessfulSentAt;
   int? whatsappSendAttempts;
   Extras? extras;
   int? eventId;
@@ -25,13 +30,21 @@ class Registration {
   DateTime? updatedAt;
   String? qrPath;
   String? qrFullPath;
-  Seat? seat;
+  String? paymentProofPath;
+  String? businessClassificationLabel;
+  String? businessTypeLabel;
+  String? messageStatus;
 
   Registration({
     this.id,
     this.name,
     this.email,
     this.phone,
+    this.companyName,
+    this.businessClassification,
+    this.businessType,
+    this.sponsorName,
+    this.paymentProof,
     this.uniqueCode,
     this.hasAttended,
     this.isApproved,
@@ -47,6 +60,10 @@ class Registration {
     this.updatedAt,
     this.qrPath,
     this.qrFullPath,
+    this.paymentProofPath,
+    this.businessClassificationLabel,
+    this.businessTypeLabel,
+    this.messageStatus,
   });
 
   factory Registration.fromJson(Map<String, dynamic> json) => Registration(
@@ -54,29 +71,42 @@ class Registration {
     name: json["name"],
     email: json["email"],
     phone: json["phone"],
+    companyName: json["company_name"],
+    businessClassification: json["business_classification"],
+    businessType: json["business_type"],
+    sponsorName: json["sponsor_name"],
+    paymentProof: json["payment_proof"],
     uniqueCode: json["unique_code"],
-    hasAttended: json["has_attended"] == 1 ? true : false,
-    isApproved: json["is_approved"] == 1 ? true : false,
-    attendedAt:
-        json["attended_at"] == null
-            ? null
-            : DateTime.parse(json["attended_at"]),
-    approvedAt:
-        json["approved_at"] == null
-            ? null
-            : DateTime.parse(json["approved_at"]),
-    lastBlastedAt: json["last_blasted_at"],
-    lastSuccessfulSentAt: json["last_successful_sent_at"],
+    hasAttended: json["has_attended"] == 1 || json["has_attended"] == true,
+    isApproved: json["is_approved"] == 1 || json["is_approved"] == true,
+    attendedAt: json["attended_at"] == null
+        ? null
+        : DateTime.parse(json["attended_at"]),
+    approvedAt: json["approved_at"] == null
+        ? null
+        : DateTime.parse(json["approved_at"]),
+    lastBlastedAt: json["last_blasted_at"] == null
+        ? null
+        : DateTime.parse(json["last_blasted_at"]),
+    lastSuccessfulSentAt: json["last_successful_sent_at"] == null
+        ? null
+        : DateTime.parse(json["last_successful_sent_at"]),
     whatsappSendAttempts: json["whatsapp_send_attempts"],
     extras: json["extras"] == null ? null : Extras.fromJson(json["extras"]),
     eventId: json["event_id"],
     deletedAt: json["deleted_at"],
-    createdAt:
-        json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
-    updatedAt:
-        json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+    createdAt: json["created_at"] == null
+        ? null
+        : DateTime.parse(json["created_at"]),
+    updatedAt: json["updated_at"] == null
+        ? null
+        : DateTime.parse(json["updated_at"]),
     qrPath: json["qr_path"],
     qrFullPath: json["qr_full_path"],
+    paymentProofPath: json["payment_proof_path"],
+    businessClassificationLabel: json["business_classification_label"],
+    businessTypeLabel: json["business_type_label"],
+    messageStatus: json["message_status"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -84,13 +114,18 @@ class Registration {
     "name": name,
     "email": email,
     "phone": phone,
+    "company_name": companyName,
+    "business_classification": businessClassification,
+    "business_type": businessType,
+    "sponsor_name": sponsorName,
+    "payment_proof": paymentProof,
     "unique_code": uniqueCode,
     "has_attended": hasAttended,
     "is_approved": isApproved,
     "attended_at": attendedAt?.toIso8601String(),
     "approved_at": approvedAt?.toIso8601String(),
-    "last_blasted_at": lastBlastedAt,
-    "last_successful_sent_at": lastSuccessfulSentAt,
+    "last_blasted_at": lastBlastedAt?.toIso8601String(),
+    "last_successful_sent_at": lastSuccessfulSentAt?.toIso8601String(),
     "whatsapp_send_attempts": whatsappSendAttempts,
     "extras": extras?.toJson(),
     "event_id": eventId,
@@ -99,94 +134,33 @@ class Registration {
     "updated_at": updatedAt?.toIso8601String(),
     "qr_path": qrPath,
     "qr_full_path": qrFullPath,
+    "payment_proof_path": paymentProofPath,
+    "business_classification_label": businessClassificationLabel,
+    "business_type_label": businessTypeLabel,
+    "message_status": messageStatus,
   };
 }
 
 class Extras {
   String? type;
-  bool? isVip;
-  bool? isPers;
   String? organization;
   String? jobTitle;
 
   Extras({
     this.type,
-    this.isVip,
-    this.isPers,
     this.organization,
     this.jobTitle,
   });
 
   factory Extras.fromJson(Map<String, dynamic> json) => Extras(
     type: json["type"],
-    isVip: json["is_vip"],
-    isPers: json["is_pers"],
     organization: json["organization"],
     jobTitle: json["job_title"],
   );
 
   Map<String, dynamic> toJson() => {
     "type": type,
-    "is_vip": isVip,
-    "is_pers": isPers,
     "organization": organization,
-  };
-}
-
-class Seat {
-  int? id;
-  String? label;
-  String? type;
-  String? groupName;
-  dynamic row;
-  dynamic column;
-  int? registrationId;
-  dynamic eventId;
-  DateTime? createdAt;
-  DateTime? updatedAt;
-  bool? isAvailable;
-
-  Seat({
-    this.id,
-    this.label,
-    this.type,
-    this.groupName,
-    this.row,
-    this.column,
-    this.registrationId,
-    this.eventId,
-    this.createdAt,
-    this.updatedAt,
-    this.isAvailable,
-  });
-
-  factory Seat.fromJson(Map<String, dynamic> json) => Seat(
-    id: json["id"],
-    label: json["label"],
-    type: json["type"],
-    groupName: json["group_name"],
-    row: json["row"],
-    column: json["column"],
-    registrationId: json["registration_id"],
-    eventId: json["event_id"],
-    createdAt:
-        json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
-    updatedAt:
-        json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
-    isAvailable: json["is_available"],
-  );
-
-  Map<String, dynamic> toJson() => {
-    "id": id,
-    "label": label,
-    "type": type,
-    "group_name": groupName,
-    "row": row,
-    "column": column,
-    "registration_id": registrationId,
-    "event_id": eventId,
-    "created_at": createdAt?.toIso8601String(),
-    "updated_at": updatedAt?.toIso8601String(),
-    "is_available": isAvailable,
+    "job_title": jobTitle,
   };
 }
