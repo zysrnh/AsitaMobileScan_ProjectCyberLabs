@@ -1,5 +1,4 @@
 import 'package:cl_alco_ticketing_mobile/config/app_logger.dart';
-import 'package:cl_alco_ticketing_mobile/extensions/theme_extensions.dart';
 import 'package:cl_alco_ticketing_mobile/screens/login_screen.dart';
 import 'package:cl_alco_ticketing_mobile/screens/main_screen.dart';
 import 'package:cl_alco_ticketing_mobile/screens/scan_result_screen.dart';
@@ -12,7 +11,6 @@ import 'package:provider/provider.dart';
 
 void main() {
   AppLogger.configure(isProduction: false);
-
   runApp(const MyApp());
 }
 
@@ -24,9 +22,9 @@ class MyApp extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (context) => AuthProvider()..checkAuthStatus(),
       child: MaterialApp(
-        title: 'BNI UNITY EVENT',
+        title: 'Alcomedia',
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Color(0xFF174492)),
+          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF174492)),
           textTheme: GoogleFonts.interTextTheme(),
           elevatedButtonTheme: ElevatedButtonThemeData(
             style: ButtonStyle(
@@ -34,25 +32,26 @@ class MyApp extends StatelessWidget {
                 if (states.contains(WidgetState.disabled)) {
                   return Colors.grey.shade400;
                 }
-
-                return Colors.red.shade700; // TAMBAHKAN SEMICOLON DI SINI
+                return Colors.red.shade700;
               }),
               foregroundColor: WidgetStateColor.resolveWith(
                     (states) => Colors.white,
               ),
-              shape: WidgetStatePropertyAll(
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: const WidgetStatePropertyAll(
+                RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
+                ),
               ),
             ),
           ),
           appBarTheme: AppBarTheme(
             backgroundColor: Colors.blue.shade900,
-            titleTextStyle: GoogleFonts.inter( // GANTI context.textTheme
+            titleTextStyle: GoogleFonts.inter(
               fontSize: 18,
               fontWeight: FontWeight.w500,
               color: Colors.white,
             ),
-            actionsIconTheme: IconThemeData(color: Colors.white),
+            actionsIconTheme: const IconThemeData(color: Colors.white),
             centerTitle: true,
           ),
           navigationBarTheme: NavigationBarThemeData(
@@ -60,11 +59,11 @@ class MyApp extends StatelessWidget {
             indicatorColor: Colors.white,
             iconTheme: WidgetStateProperty.resolveWith((states) {
               if (states.contains(WidgetState.selected)) {
-                return IconThemeData(color: Colors.black);
+                return const IconThemeData(color: Colors.black);
               }
-              return IconThemeData(color: Colors.white);
+              return const IconThemeData(color: Colors.white);
             }),
-            labelTextStyle: WidgetStatePropertyAll(
+            labelTextStyle: const WidgetStatePropertyAll(
               TextStyle(color: Colors.white),
             ),
           ),
@@ -72,17 +71,16 @@ class MyApp extends StatelessWidget {
         home: Consumer<AuthProvider>(
           builder: (context, value, child) {
             if (!value.isInitialized) {
-              return SplashScreen();
+              return const SplashScreen();
             }
-
-            return value.isLoggedIn ? MainScreen() : LoginScreen();
+            return value.isLoggedIn ? const MainScreen() : const LoginScreen();
           },
         ),
         routes: {
-          AppRoutes.splash: (context) => SplashScreen(),
-          AppRoutes.login: (context) => LoginScreen(),
-          AppRoutes.main: (context) => MainScreen(),
-          AppRoutes.scanResult: (context) => ScanResultScreen(),
+          AppRoutes.splash: (context) => const SplashScreen(),
+          AppRoutes.login: (context) => const LoginScreen(),
+          AppRoutes.main: (context) => const MainScreen(),
+          AppRoutes.scanResult: (context) => const ScanResultScreen(),
         },
       ),
     );

@@ -11,12 +11,13 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
-  final MobileScannerController controller = MobileScannerController(
-    autoStart: false,
-    autoZoom: true,
-  );
-
   int _selectedIndex = 0;
+
+  // Warna tema Alcomedia
+  static const Color primaryBlue = Color(0xFF28377a);
+  static const Color lightBlue = Color(0xFF3d4d9a);
+  static const Color accentBlue = Color(0xFF5068c7);
+  static const Color white = Color(0xFFFFFFFF);
 
   @override
   Widget build(BuildContext context) {
@@ -32,17 +33,35 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
           });
         },
         selectedIndex: _selectedIndex,
-        indicatorColor: Colors.red.shade700,
-        backgroundColor: Colors.red.shade700,
-        destinations: const <Widget>[
+        indicatorColor: accentBlue.withOpacity(0.2),
+        backgroundColor: white,
+        surfaceTintColor: Colors.transparent,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        destinations: <Widget>[
           NavigationDestination(
-            selectedIcon: Icon(Icons.home, color: Colors.white),
-            icon: Icon(Icons.home_outlined, color: Colors.white),
+            selectedIcon: Icon(
+              Icons.home,
+              color: primaryBlue,
+              size: 28,
+            ),
+            icon: Icon(
+              Icons.home_outlined,
+              color: Colors.grey.shade600,
+              size: 24,
+            ),
             label: 'Home',
           ),
           NavigationDestination(
-            selectedIcon: Icon(Icons.qr_code, color: Colors.white),
-            icon: Icon(Icons.qr_code, color: Colors.white),
+            selectedIcon: Icon(
+              Icons.qr_code_scanner,
+              color: primaryBlue,
+              size: 28,
+            ),
+            icon: Icon(
+              Icons.qr_code_scanner_outlined,
+              color: Colors.grey.shade600,
+              size: 24,
+            ),
             label: 'Scan QR',
           ),
         ],

@@ -10,7 +10,7 @@ class NetworkService {
   // static const BASE_URL = '192.168.43.138';
   // static const BASE_URL = '192.168.1.26:8000';
   // static const BASE_URL = 'alco.cyberlabs.co.id'; // OLD
-  static const BASE_URL = 'bniunity.cyberlabs.co.id'; // NEW
+  static const BASE_URL = 'karangtaruna.alcomedia.id'; // Pastikan ini
 
   Future<String?> _getAuthToken() async {
     // Option 1: Using SharedPreferences
