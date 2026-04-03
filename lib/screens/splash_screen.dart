@@ -13,10 +13,10 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   bool _visible = false;
 
-  // Warna tema Mitsubishi
-  static const Color primaryRed = Color(0xFFCC0000);
-  static const Color darkRed = Color(0xFF990000);
-  static const Color lightRed = Color(0xFFE60000);
+  // Warna tema Asita
+  static const Color primaryBlue = Color(0xFF2A348D);
+  static const Color darkBlue = Color(0xFF1E266D);
+  static const Color lightBlue = Color(0xFF3A49C9);
   static const Color white = Color(0xFFFFFFFF);
   static const Color darkGrey = Color(0xFF2C2C2C);
 
@@ -44,9 +44,9 @@ class _SplashScreenState extends State<SplashScreen> {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              darkRed,
-              primaryRed,
-              primaryRed.withOpacity(0.9),
+              darkBlue,
+              primaryBlue,
+              primaryBlue.withOpacity(0.9),
             ],
           ),
         ),
@@ -82,7 +82,7 @@ class _SplashScreenState extends State<SplashScreen> {
                             ],
                           ),
                           child: Image.asset(
-                            'assets/images/mitsubishi-logo.png',
+                            'assets/images/asita-logo.png',
                             width: screenWidth * 0.5,
                             fit: BoxFit.contain,
                           ),
@@ -107,7 +107,7 @@ class _SplashScreenState extends State<SplashScreen> {
                                 ),
                                 SizedBox(width: 12),
                                 Text(
-                                  "MITSUBISHI",
+                                  "ASITA",
                                   style: GoogleFonts.poppins().copyWith(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 46,
@@ -135,7 +135,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
                             // Subtitle Text
                             Text(
-                              "TEST DRIVE",
+                              "SCANNER",
                               style: GoogleFonts.poppins().copyWith(
                                 color: white.withOpacity(0.85),
                                 fontSize: 32,
@@ -211,9 +211,9 @@ class _SplashScreenState extends State<SplashScreen> {
                                 ),
                               ),
                               child: Text(
-                                "Drive Your Ambition",
+                                "Association of The Indonesian Tours And Travel Agencies",
                                 style: GoogleFonts.poppins().copyWith(
-                                  fontSize: 13,
+                                  fontSize: 10,
                                   color: white.withOpacity(0.9),
                                   fontWeight: FontWeight.w400,
                                   letterSpacing: 0.5,
@@ -254,7 +254,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
                     // Copyright
                     Text(
-                      "Copyright © 2026 Mitsubishi Motors",
+                      "Copyright © 2026 ASITA",
                       style: GoogleFonts.poppins().copyWith(
                         fontSize: 11,
                         color: white.withOpacity(0.7),
@@ -265,7 +265,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     SizedBox(height: 4),
 
                     Text(
-                      "Indonesia International Motor Show",
+                      "ASITA Event Registration System",
                       style: GoogleFonts.poppins().copyWith(
                         fontSize: 10,
                         color: white.withOpacity(0.6),

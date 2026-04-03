@@ -31,11 +31,11 @@ class Registration {
   String? qrFullPath;
   String? messageStatus;
 
-  // Mitsubishi-specific extras (dari backend extras field)
-  String? vehicle;           // Tipe kendaraan (Pajero, Xpander, dll)
-  String? dealerBranch;      // Cabang dealer
-  String? assistantSales;    // Nama sales
-  String? dealer;            // Nama dealer
+  // Asita-specific extras (dari backend extras field)
+  String? companyName;           // Nama Perusahaan
+  String? nia;                   // NIA
+  String? position;              // Jabatan
+  String? whatsappNumberParticipant; // No. WA Participant
 
   Registration({
     this.id,
@@ -58,10 +58,10 @@ class Registration {
     this.qrPath,
     this.qrFullPath,
     this.messageStatus,
-    this.vehicle,
-    this.dealerBranch,
-    this.assistantSales,
-    this.dealer,
+    this.companyName,
+    this.nia,
+    this.position,
+    this.whatsappNumberParticipant,
   });
 
   factory Registration.fromJson(Map<String, dynamic> json) {
@@ -80,43 +80,47 @@ class Registration {
     }
 
     return Registration(
-      id: json["id"],
-      name: json["name"],
-      email: json["email"],
-      phone: json["phone"],
-      uniqueCode: json["unique_code"],
-      hasAttended: json["has_attended"] == 1 || json["has_attended"] == true,
-      isApproved: json["is_approved"] == 1 || json["is_approved"] == true,
+      id: json["id"] != null ? int.tryParse(json["id"].toString()) : null,
+      name: json["name"]?.toString(),
+      email: json["email"]?.toString(),
+      phone: json["phone"]?.toString(),
+      uniqueCode: json["unique_code"]?.toString(),
+      hasAttended: json["has_attended"] == 1 || json["has_attended"] == '1' || json["has_attended"] == true || json["has_attended"] == 'true',
+      isApproved: json["is_approved"] == 1 || json["is_approved"] == '1' || json["is_approved"] == true || json["is_approved"] == 'true',
       approvedAt: json["approved_at"] == null
           ? null
-          : DateTime.parse(json["approved_at"]),
+          : DateTime.tryParse(json["approved_at"].toString()),
       attendedAt: json["attended_at"] == null
           ? null
-          : DateTime.parse(json["attended_at"]),
+          : DateTime.tryParse(json["attended_at"].toString()),
       lastBlastedAt: json["last_blasted_at"] == null
           ? null
-          : DateTime.parse(json["last_blasted_at"]),
+          : DateTime.tryParse(json["last_blasted_at"].toString()),
       lastSuccessfulSentAt: json["last_successful_sent_at"] == null
           ? null
-          : DateTime.parse(json["last_successful_sent_at"]),
-      whatsappSendAttempts: json["whatsapp_send_attempts"],
+          : DateTime.tryParse(json["last_successful_sent_at"].toString()),
+      whatsappSendAttempts: json["whatsapp_send_attempts"] != null 
+          ? int.tryParse(json["whatsapp_send_attempts"].toString()) 
+          : null,
       extras: extrasMap,
-      eventId: json["event_id"],
+      eventId: json["event_id"] != null 
+          ? int.tryParse(json["event_id"].toString()) 
+          : null,
       deletedAt: json["deleted_at"],
       createdAt: json["created_at"] == null
           ? null
-          : DateTime.parse(json["created_at"]),
+          : DateTime.tryParse(json["created_at"].toString()),
       updatedAt: json["updated_at"] == null
           ? null
-          : DateTime.parse(json["updated_at"]),
-      qrPath: json["qr_path"],
-      qrFullPath: json["qr_full_path"],
-      messageStatus: json["message_status"],
-      // Parse Mitsubishi-specific fields from extras or direct attributes
-      vehicle: json["vehicle"] ?? extrasMap?["vehicle"],
-      dealerBranch: json["dealer_branch"] ?? extrasMap?["dealer_branch"],
-      assistantSales: json["assistant_sales"] ?? extrasMap?["assistant_sales"],
-      dealer: json["dealer"] ?? extrasMap?["dealer"],
+          : DateTime.tryParse(json["updated_at"].toString()),
+      qrPath: json["qr_path"]?.toString(),
+      qrFullPath: json["qr_full_path"]?.toString(),
+      messageStatus: json["message_status"]?.toString(),
+      // Parse Asita-specific fields from extras or direct attributes
+      companyName: (json["company_name"] ?? extrasMap?["company_name"])?.toString(),
+      nia: (json["nia"] ?? extrasMap?["nia"])?.toString(),
+      position: (json["position"] ?? extrasMap?["position"])?.toString(),
+      whatsappNumberParticipant: (json["whatsapp_number_participant"] ?? extrasMap?["whatsapp_number_participant"])?.toString(),
     );
   }
 
@@ -141,10 +145,10 @@ class Registration {
     "qr_path": qrPath,
     "qr_full_path": qrFullPath,
     "message_status": messageStatus,
-    "vehicle": vehicle,
-    "dealer_branch": dealerBranch,
-    "assistant_sales": assistantSales,
-    "dealer": dealer,
+    "company_name": companyName,
+    "nia": nia,
+    "position": position,
+    "whatsapp_number_participant": whatsappNumberParticipant,
   };
 
   // Helper methods untuk extras
@@ -156,8 +160,8 @@ class Registration {
   }
 
   // Display helpers
-  String get displayVehicle => vehicle ?? '-';
-  String get displayDealer => dealer ?? '-';
-  String get displayDealerBranch => dealerBranch ?? '-';
-  String get displayAssistantSales => assistantSales ?? '-';
+  String get displayCompanyName => companyName ?? '-';
+  String get displayNia => nia ?? '-';
+  String get displayPosition => position ?? '-';
+  String get displayWhatsapp => whatsappNumberParticipant ?? '-';
 }

@@ -19,20 +19,20 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Warna tema Mitsubishi
-    const Color primaryRed = Color(0xFFCC0000);
-    const Color darkRed = Color(0xFF990000);
+    // Warna tema Asita
+    const Color primaryBlue = Color(0xFF2A348D);
+    const Color darkBlue = Color(0xFF1E266D);
     const Color white = Color(0xFFFFFFFF);
 
     return ChangeNotifierProvider(
       create: (context) => AuthProvider()..checkAuthStatus(),
       child: MaterialApp(
-        title: 'Mitsubishi Test Drive',
+        title: 'ASITA Scanner',
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
-            seedColor: primaryRed,
-            primary: primaryRed,
-            secondary: darkRed,
+            seedColor: primaryBlue,
+            primary: primaryBlue,
+            secondary: darkBlue,
           ),
           textTheme: GoogleFonts.poppinsTextTheme(),
           elevatedButtonTheme: ElevatedButtonThemeData(
@@ -41,7 +41,7 @@ class MyApp extends StatelessWidget {
                 if (states.contains(WidgetState.disabled)) {
                   return Colors.grey.shade400;
                 }
-                return primaryRed;
+                return primaryBlue;
               }),
               foregroundColor: WidgetStateColor.resolveWith(
                     (states) => white,
@@ -54,7 +54,7 @@ class MyApp extends StatelessWidget {
             ),
           ),
           appBarTheme: AppBarTheme(
-            backgroundColor: primaryRed,
+            backgroundColor: primaryBlue,
             titleTextStyle: GoogleFonts.poppins(
               fontSize: 18,
               fontWeight: FontWeight.w500,
@@ -65,17 +65,17 @@ class MyApp extends StatelessWidget {
           ),
           navigationBarTheme: NavigationBarThemeData(
             backgroundColor: white,
-            indicatorColor: primaryRed.withOpacity(0.2),
+            indicatorColor: primaryBlue.withOpacity(0.2),
             iconTheme: WidgetStateProperty.resolveWith((states) {
               if (states.contains(WidgetState.selected)) {
-                return const IconThemeData(color: primaryRed);
+                return const IconThemeData(color: primaryBlue);
               }
               return IconThemeData(color: Colors.grey.shade600);
             }),
             labelTextStyle: WidgetStateProperty.resolveWith((states) {
               if (states.contains(WidgetState.selected)) {
                 return GoogleFonts.poppins(
-                  color: primaryRed,
+                  color: primaryBlue,
                   fontWeight: FontWeight.w600,
                   fontSize: 12,
                 );

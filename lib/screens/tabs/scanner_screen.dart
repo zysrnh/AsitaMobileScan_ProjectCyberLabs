@@ -1,3 +1,7 @@
+import 'dart:convert';
+import 'package:cl_alco_ticketing_mobile/providers/auth_provider.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cl_alco_ticketing_mobile/config/app_logger.dart';
 import 'package:cl_alco_ticketing_mobile/config/app_routes.dart';
 import 'package:cl_alco_ticketing_mobile/models/registration.dart';
@@ -23,8 +27,8 @@ class _ScannerScreenState extends State<ScannerScreen>
 
   bool _isProcessing = false;
 
-  // Warna tema Mitsubishi
-  static const Color mitsubishiRed = Color(0xFFE60012);
+  // Warna tema Asita
+  static const Color primaryBlue = Color(0xFF2A348D);
   static const Color darkGray = Color(0xFF2C2C2C);
   static const Color lightGray = Color(0xFFF5F5F5);
   static const Color white = Color(0xFFFFFFFF);
@@ -111,7 +115,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                       });
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: mitsubishiRed,
+                      backgroundColor: primaryBlue,
                       foregroundColor: white,
                       padding: EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
@@ -176,6 +180,31 @@ class _ScannerScreenState extends State<ScannerScreen>
       if (response.success) {
         var registration = Registration.fromJson(response.data!['data']);
 
+        // Save local history for CamScanner-like experience per account
+        try {
+          final prefs = await SharedPreferences.getInstance();
+          final userJsonStr = context.read<AuthProvider>().userData;
+          String userId = 'guest';
+          if (userJsonStr != null) {
+            final userJson = jsonDecode(userJsonStr);
+            userId = userJson['id']?.toString() ?? 'guest';
+          }
+          final historyKey = 'scan_history_$userId';
+          final historyStr = prefs.getString(historyKey);
+
+          List<dynamic> historyList = [];
+          if (historyStr != null) {
+            historyList = jsonDecode(historyStr);
+          }
+
+          historyList.insert(0, registration.toJson());
+          if (historyList.length > 50) historyList.removeLast();
+
+          await prefs.setString(historyKey, jsonEncode(historyList));
+        } catch (e) {
+          AppLogger.error('Err saving local history', e);
+        }
+
         // Navigate to result screen
         await Navigator.pushNamed(
           context,
@@ -234,13 +263,13 @@ class _ScannerScreenState extends State<ScannerScreen>
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: mitsubishiRed.withOpacity(0.2),
+                    color: primaryBlue.withOpacity(0.2),
                     width: 3,
                   ),
                 ),
                 child: Center(
                   child: CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(mitsubishiRed),
+                    valueColor: AlwaysStoppedAnimation<Color>(primaryBlue),
                     strokeWidth: 3,
                   ),
                 ),
@@ -293,7 +322,7 @@ class _ScannerScreenState extends State<ScannerScreen>
             ),
           ],
         ),
-        backgroundColor: mitsubishiRed,
+        backgroundColor: primaryBlue,
         foregroundColor: white,
         elevation: 0,
         centerTitle: true,
@@ -325,7 +354,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                     color: Colors.black.withOpacity(0.75),
                     borderRadius: BorderRadius.circular(30),
                     border: Border.all(
-                      color: mitsubishiRed.withOpacity(0.5),
+                      color: primaryBlue.withOpacity(0.5),
                       width: 2,
                     ),
                   ),

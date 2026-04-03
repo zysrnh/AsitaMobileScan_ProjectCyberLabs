@@ -17,9 +17,9 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
   late Registration registration;
   bool _isLocaleInitialized = false;
 
-  // Warna tema Mitsubishi
-  static const Color primaryRed = Color(0xFFCC0000);
-  static const Color darkRed = Color(0xFF990000);
+  // Warna tema Asita
+  static const Color primaryBlue = Color(0xFF2A348D);
+  static const Color darkBlue = Color(0xFF1E266D);
   static const Color lightGrey = Color(0xFFF5F5F5);
   static const Color white = Color(0xFFFFFFFF);
   static const Color textDark = Color(0xFF2C3E50);
@@ -75,7 +75,7 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
             fontSize: 18,
           ),
         ),
-        backgroundColor: primaryRed,
+        backgroundColor: primaryBlue,
         foregroundColor: white,
         elevation: 0,
         centerTitle: true,
@@ -91,14 +91,14 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                   width: double.infinity,
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [primaryRed, darkRed],
+                      colors: [primaryBlue, darkBlue],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: primaryRed.withOpacity(0.3),
+                        color: primaryBlue.withOpacity(0.3),
                         blurRadius: 12,
                         offset: Offset(0, 6),
                       ),
@@ -130,7 +130,7 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                       ),
                       SizedBox(height: 8),
                       Text(
-                        'Selamat datang di Mitsubishi Test Drive',
+                        'Selamat datang di ASITA Meeting',
                         textAlign: TextAlign.center,
                         style: GoogleFonts.poppins(
                           color: white.withOpacity(0.95),
@@ -177,37 +177,37 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
 
                 SizedBox(height: 12),
 
-                // Mitsubishi Specific Data Card
-                if (_hasMitsubishiData()) ...[
+                // Asita Specific Data Card
+                if (_hasAsitaData()) ...[
                   _buildInfoCard(
-                    title: 'Data Kendaraan & Dealer',
-                    icon: Icons.directions_car_rounded,
+                    title: 'Data Perusahaan',
+                    icon: Icons.business_rounded,
                     children: [
-                      if (registration.vehicle?.isNotEmpty ?? false) ...[
+                      if (registration.companyName?.isNotEmpty ?? false) ...[
                         ResultInfoText(
-                          label: "Tipe Kendaraan",
-                          value: registration.displayVehicle,
+                          label: "Nama Perusahaan",
+                          value: registration.displayCompanyName,
                         ),
                         SizedBox(height: 12),
                       ],
-                      if (registration.dealer?.isNotEmpty ?? false) ...[
+                      if (registration.nia?.isNotEmpty ?? false) ...[
                         ResultInfoText(
-                          label: "Dealer",
-                          value: registration.displayDealer,
+                          label: "NIA",
+                          value: registration.displayNia,
                         ),
                         SizedBox(height: 12),
                       ],
-                      if (registration.dealerBranch?.isNotEmpty ?? false) ...[
+                      if (registration.position?.isNotEmpty ?? false) ...[
                         ResultInfoText(
-                          label: "Cabang Dealer",
-                          value: registration.displayDealerBranch,
+                          label: "Jabatan",
+                          value: registration.displayPosition,
                         ),
                         SizedBox(height: 12),
                       ],
-                      if (registration.assistantSales?.isNotEmpty ?? false) ...[
+                      if (registration.whatsappNumberParticipant?.isNotEmpty ?? false) ...[
                         ResultInfoText(
-                          label: "Sales Assistant",
-                          value: registration.displayAssistantSales,
+                          label: "No. Whatsapp",
+                          value: registration.displayWhatsapp,
                         ),
                       ],
                     ],
@@ -291,7 +291,7 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                     onPressed: () => Navigator.pop(context),
                     icon: Icon(Icons.arrow_back_rounded),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: primaryRed,
+                      backgroundColor: primaryBlue,
                       foregroundColor: white,
                       padding: EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
@@ -351,7 +351,7 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
               children: [
                 Icon(
                   icon,
-                  color: primaryRed,
+                  color: primaryBlue,
                   size: 22,
                 ),
                 SizedBox(width: 10),
@@ -379,11 +379,11 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
     );
   }
 
-  bool _hasMitsubishiData() {
-    return (registration.vehicle?.isNotEmpty ?? false) ||
-        (registration.dealer?.isNotEmpty ?? false) ||
-        (registration.dealerBranch?.isNotEmpty ?? false) ||
-        (registration.assistantSales?.isNotEmpty ?? false);
+  bool _hasAsitaData() {
+    return (registration.companyName?.isNotEmpty ?? false) ||
+        (registration.nia?.isNotEmpty ?? false) ||
+        (registration.position?.isNotEmpty ?? false) ||
+        (registration.whatsappNumberParticipant?.isNotEmpty ?? false);
   }
 
   bool _hasAdditionalExtras() {
@@ -391,12 +391,12 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
       return false;
     }
 
-    // Check if there are extras other than the standard Mitsubishi fields
+    // Check if there are extras other than the standard Asita fields
     final standardFields = [
-      'vehicle',
-      'dealer',
-      'dealer_branch',
-      'assistant_sales',
+      'company_name',
+      'nia',
+      'position',
+      'whatsapp_number_participant',
     ];
 
     return registration.extras!.entries.any(
@@ -408,10 +408,10 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
     if (registration.extras == null) return [];
 
     final standardFields = [
-      'vehicle',
-      'dealer',
-      'dealer_branch',
-      'assistant_sales',
+      'company_name',
+      'nia',
+      'position',
+      'whatsapp_number_participant',
     ];
 
     return registration.extras!.entries

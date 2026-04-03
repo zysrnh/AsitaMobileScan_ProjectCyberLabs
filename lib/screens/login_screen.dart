@@ -18,10 +18,10 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController password = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
-  // Warna tema Mitsubishi
-  static const Color primaryRed = Color(0xFFCC0000);
-  static const Color darkRed = Color(0xFF990000);
-  static const Color lightRed = Color(0xFFE60000);
+  // Warna tema Asita
+  static const Color primaryBlue = Color(0xFF2A348D);
+  static const Color darkBlue = Color(0xFF1E266D);
+  static const Color lightBlue = Color(0xFF3A49C9);
   static const Color white = Color(0xFFFFFFFF);
 
   String? _validateEmail(String? value) {
@@ -73,9 +73,9 @@ class _LoginScreenState extends State<LoginScreen> {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              darkRed,
-              primaryRed.withOpacity(0.95),
-              primaryRed.withOpacity(0.85),
+              darkBlue,
+              primaryBlue.withOpacity(0.95),
+              primaryBlue.withOpacity(0.85),
             ],
           ),
         ),
@@ -102,7 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                       ),
                       child: Image.asset(
-                        'assets/images/mitsubishi-logo.png',
+                        'assets/images/asita-logo.png',
                         width: context.mediaQuery.width * 0.4,
                         fit: BoxFit.contain,
                       ),
@@ -122,7 +122,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             SizedBox(width: 8),
                             Text(
-                              'MITSUBISHI',
+                              'ASITA',
                               style: GoogleFonts.poppins().copyWith(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 28,
@@ -140,7 +140,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         SizedBox(height: 8),
                         Text(
-                          'Test Drive Attendance System',
+                          'Event Attendance Scanner',
                           style: GoogleFonts.poppins().copyWith(
                             color: white.withOpacity(0.9),
                             fontSize: 13,
@@ -169,20 +169,20 @@ class _LoginScreenState extends State<LoginScreen> {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(
-                                    Icons.admin_panel_settings,
-                                    color: primaryRed,
-                                    size: 28,
-                                  ),
-                                  SizedBox(width: 8),
-                                  Text(
-                                    'Masuk Admin',
-                                    style: GoogleFonts.poppins().copyWith(
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.bold,
-                                      color: primaryRed,
+                                    Icon(
+                                      Icons.admin_panel_settings,
+                                      color: primaryBlue,
+                                      size: 28,
                                     ),
-                                  ),
+                                    SizedBox(width: 8),
+                                    Text(
+                                      'Masuk Admin',
+                                      style: GoogleFonts.poppins().copyWith(
+                                        fontSize: 24,
+                                        fontWeight: FontWeight.bold,
+                                        color: primaryBlue,
+                                      ),
+                                    ),
                                 ],
                               ),
                               SizedBox(height: context.mediaQuery.height * .02),
@@ -193,7 +193,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 height: 3,
                                 decoration: BoxDecoration(
                                   gradient: LinearGradient(
-                                    colors: [darkRed, lightRed],
+                                    colors: [darkBlue, lightBlue],
                                   ),
                                   borderRadius: BorderRadius.circular(2),
                                 ),
@@ -209,31 +209,31 @@ class _LoginScreenState extends State<LoginScreen> {
                                   labelText: 'Email',
                                   hintText: 'Masukkan email Anda',
                                   labelStyle: TextStyle(
-                                    color: primaryRed,
+                                    color: primaryBlue,
                                     fontWeight: FontWeight.w500,
                                   ),
                                   prefixIcon: Icon(
                                     Icons.email_outlined,
-                                    color: primaryRed,
+                                    color: primaryBlue,
                                   ),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(10),
                                     borderSide: BorderSide(
-                                      color: darkRed,
+                                      color: darkBlue,
                                       width: 1.5,
                                     ),
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(10),
                                     borderSide: BorderSide(
-                                      color: darkRed.withOpacity(0.5),
+                                      color: darkBlue.withOpacity(0.5),
                                       width: 1.5,
                                     ),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(10),
                                     borderSide: BorderSide(
-                                      color: primaryRed,
+                                      color: primaryBlue,
                                       width: 2,
                                     ),
                                   ),
@@ -262,7 +262,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 child: ElevatedButton(
                                   onPressed: () => _login(),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: primaryRed,
+                                    backgroundColor: primaryBlue,
                                     foregroundColor: white,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(10),

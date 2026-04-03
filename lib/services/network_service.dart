@@ -7,8 +7,8 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class NetworkService {
-  // Base URL untuk Mitsubishi Test Drive
-  static const BASE_URL = 'mitsubishi-test-drive.visualimaji.com';
+  // Base URL untuk Asita Meeting
+  static const BASE_URL = 'rakerda.asita-jabar.org';
 
   Future<String?> _getAuthToken() async {
     final prefs = await SharedPreferences.getInstance();
